@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Planejamento Alessandra: Natal, Ano Novo e Janeiro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f1ebe1; --bg2:#e9dfd0; --card:#faf7f1; --card2:#f4ede1;
+  --ink:#2e2a25; --soft:#6f6455; --line:#d8cbb6; --gold:#9c7c4c;
+  --brown:#5c4632; --ok:#5d6b4f; --warn:#9a5b3c;
+  --shadow:0 18px 50px rgba(92,70,50,.12);
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#211c17;--bg2:#2a231c;--card:#2c2620;--card2:#332b23;--ink:#f0e8dc;--soft:#c3b6a4;--line:#4a3f33;--gold:#c8a878;--brown:#e2cdaa;--ok:#a9bc96;--warn:#dda07e;--shadow:0 18px 50px rgba(0,0,0,.35)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,var(--bg) 0,var(--bg2) 520px,var(--bg) 900px);color:var(--ink);
+  font:300 17px/1.65 Jost,"Helvetica Neue",Arial,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.wrap{max-width:1080px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;margin:0}
+h3{font-weight:400;line-height:1.3;margin:0}
+p{margin:0}
+button,input,textarea{font:inherit}
+button{min-height:48px;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* Capa */
+.hero{padding:clamp(44px,8vw,96px) 0 40px}
+.eyebrow{color:var(--gold);letter-spacing:.16em;text-transform:uppercase;font-size:13px;font-weight:400;display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:44px;height:1px;background:var(--gold)}
+.hero h1{font-size:clamp(42px,7.5vw,84px);margin:22px 0 18px;max-width:13ch}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.lead{font-size:clamp(18px,2.2vw,22px);color:var(--soft);max-width:62ch}
+.path{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:42px}
+.path a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);
+  border-radius:18px;padding:22px;box-shadow:var(--shadow);min-height:44px}
+.path a:hover{border-color:var(--gold)}
+.path .num{font-family:"Cormorant Garamond",serif;font-size:34px;color:var(--gold);line-height:1}
+.path .when{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin:10px 0 4px}
+.path h3{font-size:21px}
+.path p{color:var(--soft);font-size:15.5px;margin-top:6px}
+.how{margin-top:26px;border-top:1px solid var(--line);padding-top:22px;color:var(--soft);max-width:72ch}
+.how b{color:var(--ink);font-weight:500}
+.progress{margin-top:20px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 22px;box-shadow:var(--shadow)}
+.progress p{color:var(--soft);font-size:15.5px}
+.progress b{color:var(--ink);font-weight:500}
+.progress-track{height:8px;border-radius:999px;background:var(--card2);border:1px solid var(--line);margin:12px 0;overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--gold);border-radius:999px;transition:width .35s ease}
+.progress-steps{display:flex;gap:8px;flex-wrap:wrap}
+.progress-steps span{border:1px solid var(--line);border-radius:999px;padding:5px 14px;font-size:14px;color:var(--soft)}
+.progress-steps span.done{border-color:var(--gold);background:var(--card2);color:var(--ink);font-weight:500}
+.saved{margin-top:16px;color:var(--soft);font-size:15px}
+.saved b{color:var(--ok);font-weight:500}
+
+/* Posts */
+.post{background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);
+  padding:clamp(24px,4.5vw,52px);margin:34px 0;scroll-margin-top:18px}
+.post-head{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}
+.post-num{font-family:"Cormorant Garamond",serif;font-size:64px;line-height:.9;color:var(--gold)}
+.post-head h2{font-size:clamp(34px,5vw,54px)}
+.pillar{color:var(--gold);letter-spacing:.16em;text-transform:uppercase;font-size:13px;font-weight:400;margin-bottom:8px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}
+.meta div{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.meta span{display:block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:6px}
+.meta p{color:var(--soft);font-size:16px}
+.label{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);font-weight:500;margin:34px 0 14px}
+.screens{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.screen{border:1px solid var(--line);border-radius:16px;padding:18px;background:linear-gradient(165deg,var(--card) 55%,var(--card2));
+  min-height:190px;display:flex;flex-direction:column}
+.screen .n{font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--gold);line-height:1}
+.screen .photo{font-size:13.5px;color:var(--soft);margin:10px 0;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.screen .txt{font-size:16.5px;line-height:1.5}
+.screen .txt small{display:block;color:var(--soft);font-size:14.5px;margin-top:8px}
+.caption{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:22px 24px;white-space:pre-line;color:var(--ink);font-size:16.5px}
+.check{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.check li{padding-left:30px;position:relative;color:var(--soft)}
+.check li::before{content:"";position:absolute;left:2px;top:9px;width:9px;height:9px;border:1.5px solid var(--gold);border-radius:50%}
+.check b{color:var(--ink);font-weight:500}
+
+/* Decisão */
+.decision{margin-top:38px;border-top:1px solid var(--line);padding-top:26px}
+.decision h3{font-size:20px;margin-bottom:14px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choice{position:relative}
+.choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.choice span{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:12px 16px;
+  border:1.5px solid var(--line);border-radius:999px;font-size:17px;text-align:center;transition:border-color .2s,background .2s}
+.choice input:checked+span{border-color:var(--gold);background:var(--card2);font-weight:500}
+.choice input:focus-visible+span{outline:2px solid var(--gold);outline-offset:3px}
+.choice .dot{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--gold);flex:none}
+.choice input:checked+span .dot{background:var(--gold)}
+textarea,input[type="text"]{width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  color:var(--ink);padding:14px 16px;margin-top:14px}
+textarea{min-height:96px;resize:vertical}
+textarea::placeholder,input::placeholder{color:var(--soft)}
+.field-label{display:block;margin-top:22px;font-weight:400}
+.field-label small{display:block;color:var(--soft);font-weight:300}
+
+/* Janeiro: formatos */
+.formats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.format{position:relative}
+.format>input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0;z-index:2}
+.format .box{display:block;height:100%;border:1.5px solid var(--line);border-radius:18px;padding:22px;background:var(--card2)}
+.format>input:checked+.box{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.format>input:focus-visible+.box{outline:2px solid var(--gold);outline-offset:3px}
+.format h3{font-size:21px;margin-bottom:8px}
+.format .tag{color:var(--gold);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
+.format p,.format li{color:var(--soft);font-size:15.5px}
+.format ul{margin:10px 0 0;padding-left:18px}
+.script{white-space:pre-line;font-style:italic;font-family:"Cormorant Garamond",serif;font-size:20px;line-height:1.45;
+  background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:24px}
+.hook{font-family:"Cormorant Garamond",serif;font-size:clamp(26px,3.6vw,38px);line-height:1.25;margin:6px 0 4px;max-width:26ch}
+
+/* Responsabilidades e calendario */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);
+  padding:clamp(24px,4.5vw,52px);margin:34px 0;scroll-margin-top:18px}
+.panel h2{font-size:clamp(32px,5vw,50px);margin-bottom:12px}
+.panel .sub{color:var(--soft);max-width:66ch}
+.resp-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.resp-col{background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:24px}
+.resp-col .who{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.resp-col h3{font-size:24px;font-family:"Cormorant Garamond",serif;margin:6px 0 14px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.split>div{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:20px}
+.split h4{margin:0 0 12px;font-size:17px;font-weight:500}
+.split h4 span{display:block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.mini-cal{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.mini-cal span{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14.5px;color:var(--soft);background:var(--card)}
+.mini-cal b{color:var(--ink);font-weight:500}
+.cal-group{margin-top:32px}
+.cal-group>h3{font-size:23px;font-family:"Cormorant Garamond",serif;margin-bottom:4px}
+.cal-group>.cal-note{color:var(--soft);font-size:15.5px;margin-bottom:14px}
+.cal-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cal-step{display:grid;grid-template-columns:128px 1fr;gap:16px;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;align-items:start}
+.cal-date{font-weight:500;line-height:1.35}
+.cal-date small{display:block;color:var(--gold);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.cal-body p{color:var(--soft);font-size:16px}
+.cal-body p b{color:var(--ink);font-weight:500}
+.tag-who{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:2px 12px;font-size:13px;font-weight:500;margin-bottom:6px}
+.tag-who.beta{border-color:var(--line);color:var(--soft)}
+.cal-time{font-size:14.5px;color:var(--gold);margin-top:4px}
+.photos-note{margin-top:18px;background:var(--card2);border:1px dashed var(--gold);border-radius:18px;padding:22px}
+.photos-note h3{font-size:21px;margin-bottom:8px}
+.photos-note p{color:var(--soft)}
+.photo-spec{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.photo-spec li{display:grid;grid-template-columns:88px 1fr;gap:14px;align-items:start;background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:16px 18px;color:var(--soft)}
+.photo-spec .tag-num{display:flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--gold);border-radius:999px;color:var(--gold);font-weight:500;font-size:15px;text-align:center;padding:4px 6px}
+.photo-spec b{color:var(--ink);font-weight:500}
+.photo-guide{margin-top:14px;color:var(--soft);font-size:15.5px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.photo-guide b{color:var(--ink);font-weight:500}
+.photo-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+.photo-cols h4{margin:0 0 12px;font-size:18px;font-weight:500;color:var(--ink)}
+.photo-cols .photo-spec li{background:var(--card);padding:13px 15px;font-size:15.5px}
+.photos-note .photo-guide{margin-top:18px}
+.choices.three{grid-template-columns:1fr 1fr 1fr}
+
+/* Fechamento */
+.final{background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow);
+  padding:clamp(24px,4.5vw,52px);margin:34px 0 60px}
+.final h2{font-size:clamp(32px,5vw,50px);margin-bottom:12px}
+.final .sub{color:var(--soft);max-width:64ch}
+.summary{margin-top:30px;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.summary h3{padding:16px 20px;background:var(--card2);font-size:18px;border-bottom:1px solid var(--line)}
+.summary ul{list-style:none;margin:0;padding:8px 20px 16px}
+.summary li{display:flex;justify-content:space-between;gap:18px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.summary li:last-child{border-bottom:0}
+.summary .st{color:var(--soft);text-align:right}
+.summary .st.done{color:var(--ok);font-weight:500}
+.error{display:none;margin-top:18px;color:var(--warn);border:1px solid var(--warn);border-radius:14px;padding:14px 18px}
+.error.show{display:block}
+.actions{display:grid;gap:12px;margin-top:26px}
+.send{border:0;border-radius:999px;background:var(--brown);color:var(--card);font-size:18px;font-weight:500;padding:16px 24px;width:100%}
+@media (prefers-color-scheme:dark){.send{color:#241d16}}
+.send:hover{opacity:.92}
+.copy{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:13px 24px;width:100%}
+.note{color:var(--soft);font-size:15px;text-align:center}
+footer{padding:0 0 54px;color:var(--soft);text-align:center;font-size:15px}
+@media (max-width:720px){
+  .path,.meta,.choices,.choices.three,.formats,.resp-grid,.split,.photo-cols{grid-template-columns:1fr}
+  .cal-step{grid-template-columns:1fr;gap:6px}
+  .post-num{font-size:48px}
+  .summary li{flex-direction:column;gap:2px}
+  .summary .st{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">Planejamento de conteúdo</p>
+    <h1>Um caminho leve para a <em>virada do ano</em></h1>
+    <p class="lead">Alessandra, montei 3 posts que se conversam: presença no Natal, gratidão e aprendizados no Ano Novo e, numa segunda-feira de meados de janeiro, critério para cuidar do sorriso como uma decisão bem planejada. Sem produção pesada para você e sem pressão para aparecer falando.</p>
+    <nav class="path" aria-label="Os três posts">
+      <a href="#natal"><span class="num">1</span><p class="when">Caminho 1 · Natal · Presença</p><h3>Que o seu sorriso esteja presente</h3><p>Carrossel curto de 4 telas. <b>Você envia 4 fotos</b>, uma para cada tela.</p></a>
+      <a href="#ano-novo"><span class="num">2</span><p class="when">Caminho 2 · Ano Novo · Leitura</p><h3>O que levar para o próximo ano</h3><p>Retrospectiva de gratidão e aprendizados, em 5 telas. <b>Você envia 5 fotos</b>, uma para cada tela.</p></a>
+      <a href="#janeiro"><span class="num">3</span><p class="when">Caminho 3 · Segunda, 18/01 · Critério</p><h3>Uma decisão bem planejada</h3><p>Narração com bastidor ou carrossel estático. Você escolhe.</p></a>
+    </nav>
+    <p class="how"><b>Como aprovar:</b> passe pelos três caminhos com calma. Em cada um, escolha <b>Aprovar</b> ou <b>Pedir ajuste</b> e escreva um comentário se quiser sugerir alguma mudança. Cada escolha fica guardada só nesta página e aparece no resumo de progresso: nada é enviado a cada clique. Só no fim, depois dos três caminhos e das perguntas finais, um único botão reúne tudo e abre o WhatsApp uma única vez, com uma mensagem só.</p>
+    <div class="progress" aria-live="polite">
+      <p><b>Seu progresso:</b> <span id="progress-count">0 de 3 caminhos respondidos</span>. As respostas ficam guardadas nesta página até o envio final.</p>
+      <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="progress-steps">
+        <span id="step-natal">Caminho 1 · Natal</span>
+        <span id="step-ano-novo">Caminho 2 · Ano Novo</span>
+        <span id="step-janeiro">Caminho 3 · Janeiro</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- RESPONSABILIDADES -->
+  <section class="panel" id="responsabilidades">
+    <p class="pillar">Quem faz o quê</p>
+    <h2>O que é seu e o que é meu</h2>
+    <p class="sub">Para ficar leve e sem ruído: você entra com as decisões pessoais e com o material original. Eu cuido de todo o resto, da estratégia à entrega pronta. Em cada post, logo abaixo das telas, essa divisão aparece de novo, já com as fotos pedidas e as datas daquele post.</p>
+    <div class="resp-grid">
+      <div class="resp-col">
+        <p class="who">Com você</p>
+        <h3>Alessandra</h3>
+        <ul class="check">
+          <li><b>Aprovar o caminho</b> de cada post e validar as palavras pessoais, como presença no Natal e os aprendizados do Ano Novo.</li>
+          <li><b>Enviar 9 fotos no WhatsApp amanhã, sexta, 18/12: 4 fotos do Natal e 5 fotos do Ano Novo</b>, uma para cada tela, seguindo as listas foto por foto de cada post. Envie os arquivos originais como documento, identificando <b>Natal 1 a Natal 4</b> e <b>Ano Novo 1 a Ano Novo 5</b>. Eu trato aqui.</li>
+          <li><b>Informar o recesso</b> da clínica, para acertarmos as datas.</li>
+          <li><b>Aprovar a arte final</b> de cada post antes da postagem.</li>
+          <li><b>Em janeiro, escolher</b> entre narração com bastidor ou carrossel estático. Se for narração, enviar os bastidores sem paciente e o áudio gravado.</li>
+        </ul>
+      </div>
+      <div class="resp-col">
+        <p class="who">Comigo</p>
+        <h3>Beta</h3>
+        <ul class="check">
+          <li><b>Estratégia e textos</b> de cada post, telas e legendas.</li>
+          <li><b>Seleção e tratamento das fotos</b> que você enviar.</li>
+          <li><b>Arte de acabamento</b> editorial, montagem do carrossel ou do vídeo com a sua narração.</li>
+          <li><b>Calendário de construção</b>, prazos e lembretes em cada etapa.</li>
+          <li><b>Ajustes</b> depois da sua aprovação e <b>entrega pronta</b> para postagem ou agendamento, conforme o acesso combinado.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALENDÁRIO DE CONSTRUÇÃO -->
+  <section class="panel" id="calendario">
+    <p class="pillar">Calendário de construção</p>
+    <h2>Do envio à postagem, post a post</h2>
+    <p class="sub">Cada etapa tem dono e prazo. O tempo de construção é o que eu levo montando cada post depois que o material chega. A sua parte é aprovar e enviar o material nas datas combinadas, sempre pelo WhatsApp.</p>
+
+    <div class="cal-group">
+      <h3>Envio e aprovação dos caminhos</h3>
+      <p class="cal-note">Vale para Natal e Ano Novo juntos. Janeiro tem o material dele mais para a frente, para você ter tempo.</p>
+      <ol class="cal-steps">
+        <li class="cal-step"><p class="cal-date"><small>Quinta</small>17/12/2026</p><div class="cal-body"><span class="tag-who beta">Beta</span><p><b>Envio esta página hoje</b>, com os 3 caminhos para você aprovar.</p><p class="cal-time">Assim a gente já tira isso da frente e ganha tempo.</p></div></li>
+        <li class="cal-step"><p class="cal-date"><small>Sexta</small>18/12/2026</p><div class="cal-body"><span class="tag-who">Alessandra</span><p><b>Aprova os caminhos</b> nesta página, <b>informa o recesso</b> e <b>envia no WhatsApp 9 fotos no total: 4 do Natal e 5 do Ano Novo</b>, uma para cada tela, seguindo as listas foto por foto dos Caminhos 1 e 2 e o resumo no fechamento desta página. Arquivos originais como documento, identificando <b>Natal 1 a Natal 4</b> e <b>Ano Novo 1 a Ano Novo 5</b>. Se faltar alguma, mande a mais próxima que tiver e avise, sem travar.</p><p class="cal-time">Eu já vejo tudo amanhã e monto os dois posts juntos na segunda.</p></div></li>
+      </ol>
+    </div>
+
+    <div class="cal-group">
+      <h3>Caminhos 1 e 2 · Natal e Ano Novo, montados juntos</h3>
+      <p class="cal-note">Os dois carrosséis completos de uma vez: Natal com 4 telas e Ano Novo com 5 telas. Depois disso, os dois ficam prontos e você fica livre na virada.</p>
+      <ol class="cal-steps">
+        <li class="cal-step"><p class="cal-date"><small>Segunda</small>21/12/2026</p><div class="cal-body"><span class="tag-who beta">Beta</span><p><b>Monto Natal e Ano Novo juntos:</b> seleciono e trato as fotos, monto as telas dos dois carrosséis e fecho as legendas.</p><p class="cal-time">Tempo de construção: 1 dia para os dois posts.</p></div></li>
+        <li class="cal-step"><p class="cal-date"><small>Terça</small>22/12/2026</p><div class="cal-body"><span class="tag-who">Alessandra</span><p>Você <b>aprova as duas artes finais</b>, a de Natal e a de Ano Novo, de uma vez só.</p></div></li>
+        <li class="cal-step"><p class="cal-date"><small>Quarta</small>23/12/2026</p><div class="cal-body"><span class="tag-who beta">Beta</span><p>Faço os <b>ajustes finais</b> e deixo <b>os dois posts prontos ou agendados</b>.</p><p class="cal-time">Tempo de ajuste: 1 dia. Daqui em diante, nada mais depende de você na virada.</p></div></li>
+        <li class="cal-step"><p class="cal-date"><small>Quinta</small>24/12/2026</p><div class="cal-body"><span class="tag-who beta">Beta</span><p><b>Postagem do Natal</b>, pronta ou agendada conforme o acesso combinado.</p></div></li>
+        <li class="cal-step"><p class="cal-date"><small>Quinta</small>31/12/2026</p><div class="cal-body"><span class="tag-who beta">Beta</span><p><b>Postagem do Ano Novo</b>, pronta ou agendada conforme o acesso combinado.</p></div></li>
+      </ol>
+    </div>
+
+    <div class="cal-group">
+      <h3>Caminho 3 · Janeiro · Postagem na segunda, 18/01/2027</h3>
+      <p class="cal-note">Narração com bastidor ou carrossel estático, você escolhe. Construção em 2 dias, porque vídeo pede montagem e revisão do áudio.</p>
+      <ol class="cal-steps">
+        <li class="cal-step"><p class="cal-date"><small>Segunda</small>11/01/2027</p><div class="cal-body"><span class="tag-who">Alessandra</span><p>Você <b>escolhe o formato</b> e <b>envia o material no WhatsApp</b>, com a quantidade conforme o formato escolhido: se for carrossel estático, 5 fotos, uma para cada tela; se for narração, os vídeos curtos de bastidor sem paciente e o áudio gravado.</p><p class="cal-time">Você tem do começo de janeiro até esta segunda para gravar com calma.</p></div></li>
+        <li class="cal-step"><p class="cal-date"><small>Quarta</small>13/01/2027</p><div class="cal-body"><span class="tag-who beta">Beta</span><p><b>Envio a prévia construída</b> de janeiro para você ver.</p><p class="cal-time">Tempo de construção: 2 dias, de segunda a quarta.</p></div></li>
+        <li class="cal-step"><p class="cal-date"><small>Sexta</small>15/01/2027</p><div class="cal-body"><span class="tag-who">Alessandra</span> <span class="tag-who beta">Beta</span><p>Você <b>aprova a versão final</b>. Eu faço os <b>ajustes</b> e deixo tudo pronto para a segunda.</p><p class="cal-time">Tempo de ajuste: no mesmo dia, com o fim de semana de folga.</p></div></li>
+        <li class="cal-step"><p class="cal-date"><small>Segunda</small>18/01/2027</p><div class="cal-body"><span class="tag-who beta">Beta</span><p><b>Postagem de janeiro</b>, pronta ou agendada conforme o acesso combinado.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 1. NATAL -->
+  <section class="post" id="natal" data-post="natal">
+    <div class="post-head">
+      <span class="post-num">1</span>
+      <div>
+        <p class="pillar">Caminho 1 · Natal · Presença</p>
+        <h2>Neste Natal, desejo que o seu sorriso esteja presente.</h2>
+      </div>
+    </div>
+    <div class="meta">
+      <div><span>Formato</span><p>Carrossel curto de 4 telas, com fotos reais suas. A arte entra só como acabamento editorial.</p></div>
+      <div><span>Objetivo</span><p>Relacionamento com quem já conhece você: reativar memória afetiva, gerar conversa e desejos de Feliz Natal.</p></div>
+    </div>
+
+    <p class="label">As telas</p>
+    <div class="screens">
+      <article class="screen"><span class="n">1</span><p class="photo">Retrato seu, rosto bem visível e sorriso natural, para a capa</p><p class="txt">Neste Natal, desejo que o seu sorriso esteja presente.</p></article>
+      <article class="screen"><span class="n">2</span><p class="photo">Foto acolhedora com a família ou momento de presença em casa, café ou celebração simples</p><p class="txt">Para mim, Natal é presença. Família reunida, fé, gratidão e tempo sem pressa.</p></article>
+      <article class="screen"><span class="n">3</span><p class="photo">Você no consultório, trabalhando ou planejando, sem paciente e sem dados visíveis</p><p class="txt">No consultório, aprendi que cuidar do sorriso também é cuidar de como uma pessoa se sente ao estar com os outros.</p></article>
+      <article class="screen"><span class="n">4</span><p class="photo">Retrato leve seu, sorrindo, para o fechamento, diferente da capa se possível</p><p class="txt">Que você esteja por inteiro nas fotos, nos encontros e nas lembranças.<small>Feliz Natal. Qual momento do Natal você mais guarda no coração?</small></p></article>
+    </div>
+
+    <p class="label">As 4 fotos do Natal, foto por foto</p>
+    <ol class="photo-spec">
+      <li><span class="tag-num">Natal 1</span><p><b>Retrato para a capa:</b> você com o rosto bem visível e sorriso natural.</p></li>
+      <li><span class="tag-num">Natal 2</span><p><b>Presença:</b> foto acolhedora com a família ou um momento de presença em casa, um café ou uma celebração simples.</p></li>
+      <li><span class="tag-num">Natal 3</span><p><b>Consultório:</b> você trabalhando ou planejando, sem paciente e sem dados visíveis.</p></li>
+      <li><span class="tag-num">Natal 4</span><p><b>Fechamento:</b> retrato leve seu, sorrindo, diferente da capa se possível.</p></li>
+    </ol>
+    <p class="photo-guide"><b>Para facilitar:</b> prefira fotos verticais, com o rosto sem corte e boa luz. Envie os arquivos originais como documento no WhatsApp, identificando <b>Natal 1, Natal 2, Natal 3 e Natal 4</b>. Se faltar alguma, mande a mais próxima que você tiver e me avise, sem travar.</p>
+
+    <p class="label">Legenda proposta</p>
+    <p class="caption">As fotos passam. O que fica é a presença de quem estava ali, por inteiro.
+
+Para mim, Natal é renovar a esperança, estar com quem amamos sem pressa e agradecer pelos momentos que realmente ficam: os abraços, as conversas, a família reunida e os sorrisos guardados na memória.
+
+Neste Natal, desejo que o seu sorriso esteja presente.
+
+Feliz Natal, com amor, fé e gratidão.
+
+Me conta: qual momento do Natal você mais guarda no coração?</p>
+
+    <p class="label">Quem faz o quê neste post</p>
+    <div class="split">
+      <div>
+        <h4><span>De você</span>Alessandra</h4>
+        <ul class="check">
+          <li><b>Validar a palavra:</b> presença é mesmo a sua palavra para o Natal?</li>
+          <li><b>Enviar as 4 fotos do Natal no WhatsApp até sexta, 18/12,</b> uma para cada tela, seguindo a lista foto por foto acima e identificando <b>Natal 1 a Natal 4</b>. Se faltar alguma, mande a mais próxima que tiver e avise, sem travar.</li>
+          <li><b>Aprovar a arte final</b> na terça, 22/12, junto com a do Ano Novo.</li>
+        </ul>
+      </div>
+      <div>
+        <h4><span>Comigo</span>Beta</h4>
+        <ul class="check">
+          <li>Selecionar e tratar as fotos e montar as 4 telas com arte de acabamento, na segunda, 21/12, junto com o post de Ano Novo.</li>
+          <li>Fechar a legenda e ajustar o que você pedir na aprovação.</li>
+          <li>Fazer os ajustes finais na quarta, 23/12, e deixar o post pronto ou agendado para a postagem de quinta, 24/12.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="mini-cal" aria-label="Datas do post de Natal"><span><b>17/12 qui</b> envio esta página</span><span><b>18/12 sex</b> você aprova e manda 4 fotos do Natal</span><span><b>21/12 seg</b> eu monto Natal e Ano Novo juntos</span><span><b>22/12 ter</b> você aprova as duas artes</span><span><b>23/12 qua</b> ajustes finais, tudo pronto</span><span><b>24/12 qui</b> postagem</span></p>
+
+    <div class="decision">
+      <h3>Sua decisão no Caminho 1, Natal</h3>
+      <div class="choices" role="radiogroup" aria-label="Decisão sobre o post de Natal">
+        <label class="choice"><input type="radio" name="decisao-natal" value="Aprovar"><span><i class="dot"></i>Aprovar</span></label>
+        <label class="choice"><input type="radio" name="decisao-natal" value="Pedir ajuste"><span><i class="dot"></i>Pedir ajuste</span></label>
+      </div>
+      <label class="field-label" for="comentario-natal">Comentário ou sugestão de alteração <small>Opcional se aprovar. Se pedir ajuste, conte aqui o que mudaria.</small></label>
+      <textarea id="comentario-natal" placeholder="Ex.: gostei, só trocaria a palavra..."></textarea>
+      <p class="saved" id="saved-natal" aria-live="polite">Ao escolher, sua resposta do Caminho 1 fica guardada nesta página. Nada é enviado ainda.</p>
+    </div>
+  </section>
+
+  <!-- 2. ANO NOVO -->
+  <section class="post" id="ano-novo" data-post="anoNovo">
+    <div class="post-head">
+      <span class="post-num">2</span>
+      <div>
+        <p class="pillar">Caminho 2 · Ano Novo · Leitura</p>
+        <h2>O que você deseja levar com você para o próximo ano?</h2>
+      </div>
+    </div>
+    <div class="meta">
+      <div><span>Formato</span><p>Carrossel de 5 telas, com fotos reais suas e arte só como acabamento editorial. Sem fogos, taça, dourado genérico ou imagem de banco.</p></div>
+      <div><span>Objetivo</span><p>Relacionamento que prepara consideração: uma retrospectiva de gratidão e aprendizados, não de feitos.</p></div>
+    </div>
+
+    <p class="label">As telas</p>
+    <div class="screens">
+      <article class="screen"><span class="n">1</span><p class="photo">Retrato editorial seu, meio corpo, olhar para a câmera, fundo neutro ou consultório desfocado, sem jaleco</p><p class="txt">O que você deseja levar com você para o próximo ano?<small>Um novo ano pede menos pressa e mais direção.</small></p></article>
+      <article class="screen"><span class="n">2</span><p class="photo">Bastidor real do ano: equipe, congresso, amigos de profissão ou família</p><p class="txt">Eu levo gratidão: pelas pessoas que confiaram, pelas conversas, pelos aprendizados e pelos sorrisos que acompanhei de perto.</p></article>
+      <article class="screen"><span class="n">3</span><p class="photo">Você no consultório, em planejamento, sem paciente e sem dados visíveis</p><p class="txt">Levo também a certeza de que bons resultados não nascem da pressa. Nascem de escuta, planejamento, disciplina e tempo respeitado.</p></article>
+      <article class="screen"><span class="n">4</span><p class="photo">Pausa com direção: janela, café com calma, natureza ou caminhando</p><p class="txt">Que as decisões importantes do próximo ano encontrem ordem, clareza e um caminho possível.</p></article>
+      <article class="screen"><span class="n">5</span><p class="photo">Retrato próximo, sorrindo com leveza, para o fechamento</p><p class="txt">Feliz Ano Novo.<small>Agora me conta: o que você deseja levar com você para o próximo ano?</small></p></article>
+    </div>
+
+    <p class="label">As 5 fotos do Ano Novo, foto por foto</p>
+    <ol class="photo-spec">
+      <li><span class="tag-num">Ano Novo 1</span><p><b>Retrato editorial para a capa:</b> meio corpo, olhar para a câmera, fundo neutro ou consultório desfocado, sem jaleco.</p></li>
+      <li><span class="tag-num">Ano Novo 2</span><p><b>Bastidor real do ano:</b> equipe, congresso, amigos de profissão ou família.</p></li>
+      <li><span class="tag-num">Ano Novo 3</span><p><b>Consultório em planejamento:</b> você planejando ou estudando, sem paciente e sem dados visíveis.</p></li>
+      <li><span class="tag-num">Ano Novo 4</span><p><b>Pausa com direção:</b> janela, café com calma, natureza ou você caminhando.</p></li>
+      <li><span class="tag-num">Ano Novo 5</span><p><b>Fechamento:</b> retrato próximo, sorrindo com leveza.</p></li>
+    </ol>
+    <p class="photo-guide"><b>Para facilitar:</b> prefira fotos verticais, com o rosto sem corte e boa luz. Envie os arquivos originais como documento no WhatsApp, identificando <b>Ano Novo 1, Ano Novo 2, Ano Novo 3, Ano Novo 4 e Ano Novo 5</b>. Se faltar alguma, mande a mais próxima que você tiver e me avise, sem travar.</p>
+
+    <p class="label">Legenda proposta</p>
+    <p class="caption">Eu já escolhi o que desejo levar comigo para o próximo ano.
+
+Levo gratidão pelas pessoas que confiaram, pelas histórias que acompanhei e pelos aprendizados que só o tempo ensina. E levo a certeza de que decisões importantes não precisam nascer da pressa. Elas ganham força quando encontram ordem, clareza e planejamento.
+
+Se cuidar do seu sorriso é uma dessas decisões, que ela entre no próximo ano assim: com calma, direção e um caminho possível.
+
+Feliz Ano Novo, com saúde, presença e gratidão.
+
+Me conta: o que você deseja levar com você para o próximo ano?</p>
+
+    <p class="label">Quem faz o quê neste post</p>
+    <div class="split">
+      <div>
+        <h4><span>De você</span>Alessandra</h4>
+        <ul class="check">
+          <li><b>Validar os aprendizados:</b> gratidão, escuta, planejamento e tempo respeitado são os aprendizados que você quer nomear? Se houver um aprendizado real do seu ano, ele pode entrar aqui.</li>
+          <li><b>Enviar as 5 fotos do Ano Novo no WhatsApp até sexta, 18/12,</b> uma para cada tela, junto com as 4 do Natal, totalizando 9 fotos. Siga a lista foto por foto acima e identifique <b>Ano Novo 1 a Ano Novo 5</b>. Se faltar alguma, mande a mais próxima que tiver e avise, sem travar.</li>
+          <li><b>Aprovar a arte final</b> na terça, 22/12, junto com a de Natal.</li>
+        </ul>
+      </div>
+      <div>
+        <h4><span>Comigo</span>Beta</h4>
+        <ul class="check">
+          <li>Selecionar e tratar as fotos e montar as 5 telas com arte de acabamento, na segunda, 21/12, junto com o post de Natal.</li>
+          <li>Fechar a legenda e ajustar o que você pedir na aprovação.</li>
+          <li>Fazer os ajustes finais na quarta, 23/12, e deixar o post pronto ou agendado para a postagem de quinta, 31/12.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="mini-cal" aria-label="Datas do post de Ano Novo"><span><b>17/12 qui</b> envio esta página</span><span><b>18/12 sex</b> você aprova e manda 5 fotos do Ano Novo</span><span><b>21/12 seg</b> eu monto Natal e Ano Novo juntos</span><span><b>22/12 ter</b> você aprova as duas artes</span><span><b>23/12 qua</b> ajustes finais, tudo pronto</span><span><b>31/12 qui</b> postagem</span></p>
+
+    <div class="decision">
+      <h3>Sua decisão no Caminho 2, Ano Novo</h3>
+      <div class="choices" role="radiogroup" aria-label="Decisão sobre o post de Ano Novo">
+        <label class="choice"><input type="radio" name="decisao-ano-novo" value="Aprovar"><span><i class="dot"></i>Aprovar</span></label>
+        <label class="choice"><input type="radio" name="decisao-ano-novo" value="Pedir ajuste"><span><i class="dot"></i>Pedir ajuste</span></label>
+      </div>
+      <label class="field-label" for="comentario-ano-novo">Comentário ou sugestão de alteração <small>Opcional se aprovar. Se pedir ajuste, conte aqui o que mudaria.</small></label>
+      <textarea id="comentario-ano-novo" placeholder="Ex.: um aprendizado real do meu ano foi..."></textarea>
+      <p class="saved" id="saved-ano-novo" aria-live="polite">Ao escolher, sua resposta do Caminho 2 fica guardada nesta página, junto com a do Caminho 1. Nada é enviado ainda.</p>
+    </div>
+  </section>
+
+  <!-- 3. JANEIRO -->
+  <section class="post" id="janeiro" data-post="janeiro">
+    <div class="post-head">
+      <span class="post-num">3</span>
+      <div>
+        <p class="pillar">Caminho 3 · Segunda, 18 de janeiro · Critério</p>
+        <h2>Uma decisão bem planejada</h2>
+      </div>
+    </div>
+    <p class="hook">Cuidar do sorriso não começa pelo aparelho. Começa por uma decisão bem planejada.</p>
+    <div class="meta">
+      <div><span>Formato</span><p>Você escolhe entre as duas versões abaixo. Nas duas, você não aparece falando para a câmera.</p></div>
+      <div><span>Objetivo</span><p>Consideração de quem compara profissionais em silêncio: salvamento, compartilhamento no privado, visita ao perfil e conversa qualificada.</p></div>
+    </div>
+
+    <p class="label">Escolha o formato de janeiro</p>
+    <div class="formats" role="radiogroup" aria-label="Formato do post de janeiro">
+      <label class="format">
+        <input type="radio" name="formato-janeiro" value="Versão A: bastidor com narração">
+        <span class="box">
+          <span class="tag">Versão A</span>
+          <h3>Bastidor com narração sua</h3>
+          <p>Você manda vídeos curtos do consultório e grava só um áudio, em frases separadas, num lugar silencioso. Eu monto o vídeo.</p>
+          <ul>
+            <li>Você chegando ou preparando o consultório</li>
+            <li>Mãos organizando o espaço</li>
+            <li>Você estudando e organizando o planejamento do consultório</li>
+            <li>Detalhe do ambiente e um sorriso seu no final, se tiver</li>
+          </ul>
+          <p style="margin-top:10px">Só você e o consultório aparecem: suas mãos, o ambiente e o processo.</p>
+        </span>
+      </label>
+      <label class="format">
+        <input type="radio" name="formato-janeiro" value="Versão B: carrossel estático">
+        <span class="box">
+          <span class="tag">Versão B</span>
+          <h3>Carrossel estático</h3>
+          <p>A mesma ideia, sem vídeo e sem áudio. Fotos reais suas, com arte só de acabamento, em 5 telas:</p>
+          <ul>
+            <li>Cuidar do sorriso não começa pelo aparelho. Começa por uma decisão bem planejada.</li>
+            <li>Antes da ferramenta, vem a escuta.</li>
+            <li>Depois, diagnóstico e planejamento de função, estética e estabilidade.</li>
+            <li>Ortodontia não é um conserto pontual. É uma condução ao longo do tempo.</li>
+            <li>Se essa decisão faz parte do seu ano, o primeiro passo é entender o caminho. Com calma e critério.</li>
+          </ul>
+        </span>
+      </label>
+    </div>
+
+    <p class="label">Áudio proposto, se escolher a versão A</p>
+    <p class="script">Janeiro costuma trazer planos. E cuidar do sorriso é uma decisão que merece um caminho, não pressa.
+
+Antes de pensar na ferramenta, eu olho para a pessoa: escuto o que incomoda, estudo o diagnóstico e planejo função, estética e estabilidade.
+
+Porque ortodontia não é um conserto pontual. É uma condução ao longo do tempo, com etapas, disciplina combinada e previsibilidade.
+
+Se essa decisão faz parte do seu ano, o primeiro passo é entender o caminho. Com calma e critério.</p>
+
+    <p class="label">Legenda proposta</p>
+    <p class="caption">Janeiro costuma trazer planos. Alguns deles merecem mais do que uma promessa: merecem um caminho.
+
+Cuidar do sorriso é uma decisão que envolve estética, função, autoestima e presença. Por isso, antes da ferramenta, vem a escuta, o diagnóstico e o planejamento.
+
+Se essa decisão faz parte do seu ano, o primeiro passo é entender o caminho, com calma, previsibilidade e critério.
+
+Se quiser conversar sobre o seu caso, o link está na bio.</p>
+
+    <p class="label">Quem faz o quê neste post</p>
+    <div class="split">
+      <div>
+        <h4><span>De você</span>Alessandra</h4>
+        <ul class="check">
+          <li><b>Escolher o formato</b> mais confortável: narração com bastidor ou carrossel estático, sem peso. Pode decidir agora ou até segunda, 11/01.</li>
+          <li><b>Enviar o material no WhatsApp até segunda, 11/01, com a quantidade conforme o formato escolhido:</b> se for a versão A, vídeos curtos de bastidor sem paciente, só você e o consultório, e o áudio gravado com calma em frases separadas. Se for a versão B, 5 fotos reais suas, uma para cada tela.</li>
+          <li><b>Aprovar a versão final</b> na sexta, 15/01.</li>
+        </ul>
+      </div>
+      <div>
+        <h4><span>Comigo</span>Beta</h4>
+        <ul class="check">
+          <li>Montar o vídeo com a sua narração ou o carrossel estático, tratando fotos e vídeos.</li>
+          <li>Enviar a prévia construída na quarta, 13/01, e ajustar o que você pedir.</li>
+          <li>Deixar tudo pronto para a postagem de segunda, 18/01.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="mini-cal" aria-label="Datas do post de janeiro"><span><b>11/01 seg</b> você escolhe e envia o material</span><span><b>13/01 qua</b> eu envio a prévia, 2 dias de construção</span><span><b>15/01 sex</b> você aprova, eu ajusto</span><span><b>18/01 seg</b> postagem</span></p>
+
+    <div class="decision">
+      <h3>Sua decisão no Caminho 3, janeiro</h3>
+      <div class="choices" role="radiogroup" aria-label="Decisão sobre o post de janeiro">
+        <label class="choice"><input type="radio" name="decisao-janeiro" value="Aprovar"><span><i class="dot"></i>Aprovar</span></label>
+        <label class="choice"><input type="radio" name="decisao-janeiro" value="Pedir ajuste"><span><i class="dot"></i>Pedir ajuste</span></label>
+      </div>
+      <label class="field-label" for="comentario-janeiro">Comentário ou sugestão de alteração <small>Opcional se aprovar. Se pedir ajuste, conte aqui o que mudaria.</small></label>
+      <textarea id="comentario-janeiro" placeholder="Ex.: prefiro a versão estática porque..."></textarea>
+      <p class="saved" id="saved-janeiro" aria-live="polite">Ao escolher, sua resposta do Caminho 3 fica guardada nesta página, junto com as duas anteriores. O envio acontece só no botão final, numa mensagem só.</p>
+    </div>
+  </section>
+
+  <!-- FECHAMENTO -->
+  <section class="final" id="enviar">
+    <p class="pillar">Para fechar</p>
+    <h2>Recesso, fotos e envio</h2>
+    <p class="sub">Duas informações rápidas para eu cuidar do restante: o recesso da clínica, para acertarmos as datas de publicação, e as fotos, que você envia direto no meu WhatsApp, sem precisar subir nada aqui. Depois, confira o resumo e use o botão final: ele junta as decisões dos três caminhos, os comentários, o formato de janeiro, o recesso e a situação das fotos numa mensagem só de WhatsApp.</p>
+
+    <label class="field-label">A clínica entra em recesso na virada do ano?</label>
+    <div class="choices" role="radiogroup" aria-label="Recesso da clínica" style="margin-top:12px">
+      <label class="choice"><input type="radio" name="recesso" value="Sim, entra em recesso"><span><i class="dot"></i>Sim, entra em recesso</span></label>
+      <label class="choice"><input type="radio" name="recesso" value="Não entra em recesso"><span><i class="dot"></i>Não entra em recesso</span></label>
+    </div>
+    <label class="field-label" for="recesso-datas">Datas do recesso <small>Se entra em recesso, quais são as datas de saída e retorno?</small></label>
+    <input type="text" id="recesso-datas" placeholder="Ex.: de 24/12 a 05/01, retorno dia 06/01">
+
+    <label class="field-label">As 9 fotos de amanhã, como ficam? São 4 do Natal e 5 do Ano Novo.</label>
+    <div class="photos-note">
+      <h3>Resumo do envio de amanhã: 9 fotos pelo WhatsApp</h3>
+      <p>Envie até <b>sexta, 18/12</b>, junto com a aprovação dos caminhos: <b>4 fotos do Natal e 5 fotos do Ano Novo, uma para cada tela. Total: 9 fotos.</b> É só seguir esta lista e identificar cada arquivo ao enviar. O material de janeiro você envia depois, até segunda, 11/01, com a quantidade conforme o formato escolhido. Aqui embaixo é só me contar em que pé está.</p>
+      <div class="photo-cols">
+        <div>
+          <h4>Natal: 4 fotos</h4>
+          <ol class="photo-spec">
+            <li><span class="tag-num">Natal 1</span><p><b>Capa:</b> retrato seu, rosto bem visível e sorriso natural.</p></li>
+            <li><span class="tag-num">Natal 2</span><p><b>Presença:</b> foto acolhedora com a família ou momento de presença em casa, café ou celebração simples.</p></li>
+            <li><span class="tag-num">Natal 3</span><p><b>Consultório:</b> você trabalhando ou planejando, sem paciente e sem dados visíveis.</p></li>
+            <li><span class="tag-num">Natal 4</span><p><b>Fechamento:</b> retrato leve seu, sorrindo, diferente da capa se possível.</p></li>
+          </ol>
+        </div>
+        <div>
+          <h4>Ano Novo: 5 fotos</h4>
+          <ol class="photo-spec">
+            <li><span class="tag-num">Ano Novo 1</span><p><b>Capa:</b> retrato editorial de meio corpo, olhar para a câmera, fundo neutro ou consultório desfocado, sem jaleco.</p></li>
+            <li><span class="tag-num">Ano Novo 2</span><p><b>Bastidor real do ano:</b> equipe, congresso, amigos de profissão ou família.</p></li>
+            <li><span class="tag-num">Ano Novo 3</span><p><b>Consultório em planejamento:</b> você planejando ou estudando, sem paciente e sem dados visíveis.</p></li>
+            <li><span class="tag-num">Ano Novo 4</span><p><b>Pausa com direção:</b> janela, café com calma, natureza ou você caminhando.</p></li>
+            <li><span class="tag-num">Ano Novo 5</span><p><b>Fechamento:</b> retrato próximo, sorrindo com leveza.</p></li>
+          </ol>
+        </div>
+      </div>
+      <p class="photo-guide"><b>Para facilitar:</b> prefira fotos verticais, com o rosto sem corte e boa luz. Envie os arquivos originais como documento no WhatsApp, identificando <b>Natal 1 a Natal 4</b> e <b>Ano Novo 1 a Ano Novo 5</b>. Se faltar alguma, mande a mais próxima que você tiver e me avise, sem travar.</p>
+    </div>
+    <div class="choices three" role="radiogroup" aria-label="Situação das fotos" style="margin-top:14px">
+      <label class="choice"><input type="radio" name="fotos" value="Já enviei as 9 fotos no WhatsApp (4 do Natal e 5 do Ano Novo)"><span><i class="dot"></i>Já enviei as 9 no WhatsApp</span></label>
+      <label class="choice"><input type="radio" name="fotos" value="Vou enviar as 9 fotos no WhatsApp até 18/12 (4 do Natal e 5 do Ano Novo)"><span><i class="dot"></i>Vou enviar as 9 até 18/12</span></label>
+      <label class="choice"><input type="radio" name="fotos" value="Preciso separar ou fazer fotos"><span><i class="dot"></i>Preciso separar ou fazer</span></label>
+    </div>
+
+    <label class="field-label" for="fotos-obs">Observação sobre as fotos <small>Opcional. Ex.: prefiro que você escolha do meu Instagram.</small></label>
+    <textarea id="fotos-obs" placeholder="Conte aqui, se quiser..."></textarea>
+
+    <div class="summary" aria-live="polite">
+      <h3>Resumo do que está guardado nesta página</h3>
+      <ul id="summary-list"></ul>
+    </div>
+
+    <p class="error" id="error" role="alert"></p>
+
+    <div class="actions">
+      <button class="send" id="send" type="button">Enviar tudo junto pelo WhatsApp</button>
+      <button class="copy" id="copy" type="button">Copiar a mensagem</button>
+      <p class="note" id="copy-note">Este é o único botão que abre o WhatsApp, uma única vez, com os três caminhos e as respostas finais numa mensagem só. É só escolher o contato e enviar.</p>
+    </div>
+  </section>
+
+  <footer>Planejamento preparado para a Dra. Alessandra Macabu, com calma e critério.</footer>
+</main>
+
+<script>
+/* Configuracao de destino das respostas.
+   WHATSAPP_DESTINATION: numero com DDI e DDD, so digitos (ex.: "5511999999999").
+   Enquanto estiver vazio, o botao abre o compartilhamento do WhatsApp
+   para a Alessandra escolher o contato.
+   N8N_WEBHOOK_URL: quando o fluxo no n8n existir, preencher aqui e trocar
+   o envio em sendResponses() por um POST com o mesmo objeto de respostas,
+   sem redesenhar a pagina. */
+var WHATSAPP_DESTINATION = "";
+var N8N_WEBHOOK_URL = "";
+function radioValue(name){
+  var el = document.querySelector('input[name="' + name + '"]:checked');
+  return el ? el.value : "";
+}
+function fieldValue(id){
+  return document.getElementById(id).value.trim();
+}
+
+/* Estrutura unica das respostas: serve para a mensagem do WhatsApp hoje
+   e para o corpo do POST ao webhook do n8n depois. */
+function collectResponses(){
+  return {
+    cliente: "Alessandra Macabu",
+    planejamento: "Natal, Ano Novo e janeiro",
+    posts: [
+      { id: "natal", caminho: "Caminho 1", titulo: "Natal: Presença", decisao: radioValue("decisao-natal"), comentario: fieldValue("comentario-natal") },
+      { id: "ano-novo", caminho: "Caminho 2", titulo: "Ano Novo: Leitura", decisao: radioValue("decisao-ano-novo"), comentario: fieldValue("comentario-ano-novo") },
+      { id: "janeiro", caminho: "Caminho 3", titulo: "Janeiro, segunda 18/01: Critério", formato: radioValue("formato-janeiro"), decisao: radioValue("decisao-janeiro"), comentario: fieldValue("comentario-janeiro") }
+    ],
+    recesso: { entraEmRecesso: radioValue("recesso"), datas: fieldValue("recesso-datas") },
+    fotos: { situacao: radioValue("fotos"), observacao: fieldValue("fotos-obs") }
+  };
+}
+
+function validate(r){
+  var missing = [];
+  r.posts.forEach(function(p){
+    if(!p.decisao) missing.push("a decisão do " + p.caminho + " (" + p.titulo + ")");
+    else if(p.decisao === "Pedir ajuste" && !p.comentario) missing.push("o comentário do ajuste no " + p.caminho + " (" + p.titulo + ")");
+  });
+  if(!r.posts[2].formato) missing.push("o formato de janeiro (narração ou carrossel estático)");
+  if(!r.recesso.entraEmRecesso) missing.push("se a clínica entra em recesso");
+  if(r.recesso.entraEmRecesso.indexOf("Sim") === 0 && !r.recesso.datas) missing.push("as datas do recesso");
+  if(!r.fotos.situacao) missing.push("a situação das fotos no WhatsApp");
+  return missing;
+}
+
+function buildMessage(r){
+  var lines = [];
+  lines.push("Olá, Beta. Seguem minhas respostas sobre o planejamento de Natal, Ano Novo e janeiro:");
+  lines.push("");
+  r.posts.forEach(function(p){
+    lines.push("*" + p.caminho + ": " + p.titulo + "*");
+    if(p.formato) lines.push("Formato escolhido: " + p.formato);
+    lines.push("Decisão: " + p.decisao);
+    if(p.comentario) lines.push("Comentário: " + p.comentario);
+    lines.push("");
+  });
+  lines.push("*Recesso da clínica*");
+  lines.push(r.recesso.entraEmRecesso + (r.recesso.datas ? " (" + r.recesso.datas + ")" : ""));
+  lines.push("");
+  lines.push("*Fotos no WhatsApp (9 no total: 4 do Natal e 5 do Ano Novo)*");
+  lines.push(r.fotos.situacao);
+  if(r.fotos.observacao) lines.push("Observação: " + r.fotos.observacao);
+  return lines.join("\n");
+}
+
+function sendResponses(r){
+  var text = encodeURIComponent(buildMessage(r));
+  var url = WHATSAPP_DESTINATION
+    ? "https://wa.me/" + WHATSAPP_DESTINATION + "?text=" + text
+    : "https://api.whatsapp.com/send?text=" + text;
+  window.open(url, "_blank");
+  /* Futuro n8n: fetch(N8N_WEBHOOK_URL, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(r)}) */
+}
+
+function showError(missing){
+  var box = document.getElementById("error");
+  if(!missing.length){ box.className = "error"; box.textContent = ""; return false; }
+  box.textContent = "Falta só completar: " + missing.join("; ") + ".";
+  box.className = "error show";
+  box.scrollIntoView({behavior:"smooth", block:"center"});
+  return true;
+}
+
+function escapeHtml(text){
+  return String(text).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+
+/* Aprovar, pedir ajuste e comentar só atualizam este resumo e o progresso.
+   Nenhuma dessas interações abre ou envia WhatsApp: isso acontece apenas
+   no clique do botão final, em sendResponses(). */
+function updateSummary(){
+  var r = collectResponses();
+  var answered = r.posts.filter(function(p){ return !!p.decisao; }).length;
+  document.getElementById("progress-count").textContent =
+    answered + " de 3 caminhos respondidos";
+  document.getElementById("progress-fill").style.width = (answered / 3 * 100) + "%";
+  r.posts.forEach(function(p){
+    document.getElementById("step-" + p.id).className = p.decisao ? "done" : "";
+    var saved = document.getElementById("saved-" + p.id);
+    if(p.decisao){
+      saved.innerHTML = "<b>Guardado nesta página:</b> " + escapeHtml(p.decisao) +
+        (p.comentario ? ", com comentário" : "") +
+        ". Nada foi enviado ainda; o envio é só no botão final, com tudo junto.";
+    } else if(p.comentario){
+      saved.innerHTML = "<b>Comentário guardado nesta página.</b> Falta escolher Aprovar ou Pedir ajuste no " +
+        p.caminho + ". Nada foi enviado ainda.";
+    } else {
+      saved.textContent = "Ao escolher, sua resposta do " + p.caminho +
+        " fica guardada nesta página. Nada é enviado ainda.";
+    }
+  });
+  function decisionText(p){
+    if(!p.decisao) return "";
+    return p.decisao + (p.comentario ? " · comentário: " + p.comentario : "");
+  }
+  var rows = [
+    ["Caminho 1 · Natal", decisionText(r.posts[0])],
+    ["Caminho 2 · Ano Novo", decisionText(r.posts[1])],
+    ["Caminho 3 · Janeiro, formato", r.posts[2].formato],
+    ["Caminho 3 · Janeiro, decisão", decisionText(r.posts[2])],
+    ["Recesso da clínica", r.recesso.entraEmRecesso + (r.recesso.datas ? " (" + r.recesso.datas + ")" : "")],
+    ["Fotos no WhatsApp (9: 4 do Natal e 5 do Ano Novo)", r.fotos.situacao + (r.fotos.observacao ? " · " + r.fotos.observacao : "")]
+  ];
+  document.getElementById("summary-list").innerHTML = rows.map(function(row){
+    var done = row.length > 2 ? row[2] : !!row[1];
+    return "<li><span>" + escapeHtml(row[0]) + "</span><span class='st" + (done ? " done" : "") + "'>" +
+      escapeHtml(done ? row[1] : "aguardando escolha") + "</span></li>";
+  }).join("");
+}
+
+document.addEventListener("change", updateSummary);
+document.addEventListener("input", updateSummary);
+updateSummary();
+
+document.getElementById("send").addEventListener("click", function(){
+  var r = collectResponses();
+  if(showError(validate(r))) return;
+  sendResponses(r);
+});
+
+document.getElementById("copy").addEventListener("click", function(){
+  var r = collectResponses();
+  if(showError(validate(r))) return;
+  var note = document.getElementById("copy-note");
+  function done(){ note.textContent = "Mensagem copiada. É só colar onde quiser enviar."; }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(buildMessage(r)).then(done, function(){
+      note.textContent = "Não consegui copiar automaticamente. Use o botão do WhatsApp acima.";
+    });
+  } else {
+    note.textContent = "Não consegui copiar automaticamente. Use o botão do WhatsApp acima.";
+  }
+});
+</script>
+</body>
+</html>
