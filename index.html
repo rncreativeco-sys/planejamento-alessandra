@@ -116,6 +116,14 @@ textarea::placeholder,input::placeholder{color:var(--soft)}
 .format .tag{color:var(--gold);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:500}
 .format p,.format li{color:var(--soft);font-size:15.5px}
 .format ul{margin:10px 0 0;padding-left:18px}
+.format .box{transition:border-color .18s ease,background .18s ease,box-shadow .18s ease}
+.format .pick{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:20px;padding:14px 18px;border:1.5px solid var(--brown);border-radius:999px;color:var(--brown);font-size:17px;font-weight:500;text-align:center;background:transparent}
+.format .pick i{width:20px;height:20px;border:2px solid currentColor;border-radius:50%;display:inline-block;position:relative;flex:0 0 auto}
+.format>input:checked+.box{background:var(--card);border-color:var(--brown);box-shadow:0 0 0 2px var(--brown),var(--shadow)}
+.format>input:checked+.box .pick{background:var(--brown);color:var(--card)}
+.format>input:checked+.box .pick i{background:var(--gold);border-color:var(--gold)}
+.format>input:checked+.box .pick i:after{content:"";position:absolute;left:5px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.format-help{color:var(--soft);font-size:16px;margin:-4px 0 14px}
 .script{white-space:pre-line;font-style:italic;font-family:"Cormorant Garamond",serif;font-size:20px;line-height:1.45;
   background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:24px}
 .hook{font-family:"Cormorant Garamond",serif;font-size:clamp(26px,3.6vw,38px);line-height:1.25;margin:6px 0 4px;max-width:26ch}
@@ -455,7 +463,8 @@ Me conta: o que você deseja levar com você para o próximo ano?</p>
       <div><span>Objetivo</span><p>Consideração de quem compara profissionais em silêncio: salvamento, compartilhamento no privado, visita ao perfil e conversa qualificada.</p></div>
     </div>
 
-    <p class="label">Escolha o formato de janeiro</p>
+    <p class="label">Toque em uma opção para escolher o formato de janeiro</p>
+    <p class="format-help">É só tocar no botão da versão que você prefere. Pode trocar depois, antes de enviar.</p>
     <div class="formats" role="radiogroup" aria-label="Formato do post de janeiro">
       <label class="format">
         <input type="radio" name="formato-janeiro" value="Versão A: bastidor com narração">
@@ -470,6 +479,7 @@ Me conta: o que você deseja levar com você para o próximo ano?</p>
             <li>Detalhe do ambiente e um sorriso seu no final, se tiver</li>
           </ul>
           <p style="margin-top:10px">Só você e o consultório aparecem: suas mãos, o ambiente e o processo.</p>
+          <span class="pick"><i></i>Quero a Versão A, vídeo com narração</span>
         </span>
       </label>
       <label class="format">
@@ -485,6 +495,7 @@ Me conta: o que você deseja levar com você para o próximo ano?</p>
             <li>Ortodontia não é um conserto pontual. É uma condução ao longo do tempo.</li>
             <li>Se essa decisão faz parte do seu ano, o primeiro passo é entender o caminho. Com calma e critério.</li>
           </ul>
+          <span class="pick"><i></i>Quero a Versão B, carrossel</span>
         </span>
       </label>
     </div>
