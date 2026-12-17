@@ -238,7 +238,6 @@ footer{padding:0 0 54px;color:var(--soft);text-align:center;font-size:15px}
         <ul class="check">
           <li><b>Aprovar o caminho</b> de cada post e validar as palavras pessoais, como presença no Natal e os aprendizados do Ano Novo.</li>
           <li><b>Enviar 9 fotos no WhatsApp amanhã, sexta, 18/12: 4 fotos do Natal e 5 fotos do Ano Novo</b>, uma para cada tela, seguindo as listas foto por foto de cada post. Envie os arquivos originais como documento, identificando <b>Natal 1 a Natal 4</b> e <b>Ano Novo 1 a Ano Novo 5</b>. Eu trato aqui.</li>
-          <li><b>Informar o recesso</b> da clínica, para acertarmos as datas.</li>
           <li><b>Aprovar a arte final</b> de cada post antes da postagem.</li>
           <li><b>Em janeiro, escolher</b> entre narração com bastidor ou carrossel estático. Se for narração, enviar os bastidores sem paciente e o áudio gravado.</li>
         </ul>
@@ -268,7 +267,7 @@ footer{padding:0 0 54px;color:var(--soft);text-align:center;font-size:15px}
       <p class="cal-note">Vale para Natal e Ano Novo juntos. Janeiro tem o material dele mais para a frente, para você ter tempo.</p>
       <ol class="cal-steps">
         <li class="cal-step"><p class="cal-date"><small>Quinta</small>17/12/2026</p><div class="cal-body"><span class="tag-who beta">Beta</span><p><b>Envio esta página hoje</b>, com os 3 caminhos para você aprovar.</p><p class="cal-time">Assim a gente já tira isso da frente e ganha tempo.</p></div></li>
-        <li class="cal-step"><p class="cal-date"><small>Sexta</small>18/12/2026</p><div class="cal-body"><span class="tag-who">Alessandra</span><p><b>Aprova os caminhos</b> nesta página, <b>informa o recesso</b> e <b>envia no WhatsApp 9 fotos no total: 4 do Natal e 5 do Ano Novo</b>, uma para cada tela, seguindo as listas foto por foto dos Caminhos 1 e 2 e o resumo no fechamento desta página. Arquivos originais como documento, identificando <b>Natal 1 a Natal 4</b> e <b>Ano Novo 1 a Ano Novo 5</b>. Se faltar alguma, mande a mais próxima que tiver e avise, sem travar.</p><p class="cal-time">Eu já vejo tudo amanhã e monto os dois posts juntos na segunda.</p></div></li>
+        <li class="cal-step"><p class="cal-date"><small>Sexta</small>18/12/2026</p><div class="cal-body"><span class="tag-who">Alessandra</span><p><b>Aprova os caminhos</b> nesta página e <b>envia no WhatsApp 9 fotos no total: 4 do Natal e 5 do Ano Novo</b>, uma para cada tela, seguindo as listas foto por foto dos Caminhos 1 e 2 e o resumo no fechamento desta página. Arquivos originais como documento, identificando <b>Natal 1 a Natal 4</b> e <b>Ano Novo 1 a Ano Novo 5</b>. Se faltar alguma, mande a mais próxima que tiver e avise, sem travar.</p><p class="cal-time">Eu já vejo tudo amanhã e monto os dois posts juntos na segunda.</p></div></li>
       </ol>
     </div>
 
@@ -554,16 +553,9 @@ Se quiser conversar sobre o seu caso, o link está na bio.</p>
   <!-- FECHAMENTO -->
   <section class="final" id="enviar">
     <p class="pillar">Para fechar</p>
-    <h2>Recesso, fotos e envio</h2>
-    <p class="sub">Duas informações rápidas para eu cuidar do restante: o recesso da clínica, para acertarmos as datas de publicação, e as fotos, que você envia direto no meu WhatsApp, sem precisar subir nada aqui. Depois, confira o resumo e use o botão final: ele junta as decisões dos três caminhos, os comentários, o formato de janeiro, o recesso e a situação das fotos numa mensagem só de WhatsApp.</p>
+    <h2>Fotos e envio</h2>
+    <p class="sub">Só falta me contar como ficam as fotos, que você envia direto no meu WhatsApp, sem precisar subir nada aqui. Depois, confira o resumo e use o botão final: ele junta as decisões dos três caminhos, os comentários, o formato de janeiro e a situação das fotos numa mensagem só de WhatsApp.</p>
 
-    <label class="field-label">A clínica entra em recesso na virada do ano?</label>
-    <div class="choices" role="radiogroup" aria-label="Recesso da clínica" style="margin-top:12px">
-      <label class="choice"><input type="radio" name="recesso" value="Sim, entra em recesso"><span><i class="dot"></i>Sim, entra em recesso</span></label>
-      <label class="choice"><input type="radio" name="recesso" value="Não entra em recesso"><span><i class="dot"></i>Não entra em recesso</span></label>
-    </div>
-    <label class="field-label" for="recesso-datas">Datas do recesso <small>Se entra em recesso, quais são as datas de saída e retorno?</small></label>
-    <input type="text" id="recesso-datas" placeholder="Ex.: de 24/12 a 05/01, retorno dia 06/01">
 
     <label class="field-label">As 9 fotos de amanhã, como ficam? São 4 do Natal e 5 do Ano Novo.</label>
     <div class="photos-note">
@@ -647,7 +639,6 @@ function collectResponses(){
       { id: "ano-novo", caminho: "Caminho 2", titulo: "Ano Novo: Leitura", decisao: radioValue("decisao-ano-novo"), comentario: fieldValue("comentario-ano-novo") },
       { id: "janeiro", caminho: "Caminho 3", titulo: "Janeiro, segunda 18/01: Critério", formato: radioValue("formato-janeiro"), decisao: radioValue("decisao-janeiro"), comentario: fieldValue("comentario-janeiro") }
     ],
-    recesso: { entraEmRecesso: radioValue("recesso"), datas: fieldValue("recesso-datas") },
     fotos: { situacao: radioValue("fotos"), observacao: fieldValue("fotos-obs") }
   };
 }
@@ -659,8 +650,6 @@ function validate(r){
     else if(p.decisao === "Pedir ajuste" && !p.comentario) missing.push("o comentário do ajuste no " + p.caminho + " (" + p.titulo + ")");
   });
   if(!r.posts[2].formato) missing.push("o formato de janeiro (narração ou carrossel estático)");
-  if(!r.recesso.entraEmRecesso) missing.push("se a clínica entra em recesso");
-  if(r.recesso.entraEmRecesso.indexOf("Sim") === 0 && !r.recesso.datas) missing.push("as datas do recesso");
   if(!r.fotos.situacao) missing.push("a situação das fotos no WhatsApp");
   return missing;
 }
@@ -676,9 +665,6 @@ function buildMessage(r){
     if(p.comentario) lines.push("Comentário: " + p.comentario);
     lines.push("");
   });
-  lines.push("*Recesso da clínica*");
-  lines.push(r.recesso.entraEmRecesso + (r.recesso.datas ? " (" + r.recesso.datas + ")" : ""));
-  lines.push("");
   lines.push("*Fotos no WhatsApp (9 no total: 4 do Natal e 5 do Ano Novo)*");
   lines.push(r.fotos.situacao);
   if(r.fotos.observacao) lines.push("Observação: " + r.fotos.observacao);
@@ -742,7 +728,6 @@ function updateSummary(){
     ["Caminho 2 · Ano Novo", decisionText(r.posts[1])],
     ["Caminho 3 · Janeiro, formato", r.posts[2].formato],
     ["Caminho 3 · Janeiro, decisão", decisionText(r.posts[2])],
-    ["Recesso da clínica", r.recesso.entraEmRecesso + (r.recesso.datas ? " (" + r.recesso.datas + ")" : "")],
     ["Fotos no WhatsApp (9: 4 do Natal e 5 do Ano Novo)", r.fotos.situacao + (r.fotos.observacao ? " · " + r.fotos.observacao : "")]
   ];
   document.getElementById("summary-list").innerHTML = rows.map(function(row){
